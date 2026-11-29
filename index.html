@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jalur Cepat – Layanan Prioritas Kelompok Rentan</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f9;--surf:#fff;--ink:#12252d;--mut:#4a5f68;--pri:#0b4a5a;--pri2:#e3f0f3;--lane:#f5b700;--lane-ink:#2a2000;--line:#cfdbe0;--ok:#1b6b3a;--err:#b3261e;--fs:1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0c1519;--surf:#152229;--ink:#eaf2f4;--mut:#a9bcc3;--pri:#7fd0e0;--pri2:#1a2f37;--line:#2c434c;--ok:#6fdc9a;--err:#ff9189}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0c1519;--surf:#152229;--ink:#eaf2f4;--mut:#a9bcc3;--pri:#7fd0e0;--pri2:#1a2f37;--line:#2c434c;--ok:#6fdc9a;--err:#ff9189}
+:root[data-contrast="hi"]{--bg:#000;--surf:#000;--ink:#fff;--mut:#fff;--pri:#ffe14d;--pri2:#000;--line:#fff;--lane:#ffe14d;--lane-ink:#000;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:calc(18px*var(--fs))/1.6 "Atkinson Hyperlegible",Verdana,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surf);z-index:30}
+a{color:var(--pri)}
+:focus-visible{outline:3px solid var(--lane);outline-offset:2px}
+.skip{position:absolute;left:-999px;background:var(--lane);color:var(--lane-ink);padding:10px 16px;z-index:50}.skip:focus{left:8px;top:8px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surf);border-bottom:2px solid var(--line)}
+.bar{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;margin-right:auto}
+.logo i{width:34px;height:22px;border-radius:4px;background:repeating-linear-gradient(115deg,var(--lane) 0 8px,var(--pri) 8px 16px)}
+nav{display:flex;gap:2px;flex-wrap:wrap}nav a{padding:8px 11px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:.92rem}nav a:hover{background:var(--pri2)}
+.tools{display:flex;gap:6px}.tools button{min-width:44px;min-height:44px;border:2px solid var(--line);background:var(--surf);color:var(--ink);border-radius:10px;font:inherit;font-size:.9rem;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--pri);color:var(--surf)}
+main{max-width:1120px;margin:auto;padding:0 16px}
+section{padding:44px 0}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5.5vw,3.4rem);max-width:17ch}h2{font-size:clamp(1.5rem,3.5vw,2.1rem)}h3{font-size:1.15rem}
+p{max-width:68ch;margin:0 0 1em}.mut{color:var(--mut)}
+.hero{padding:40px 0 32px}
+.laneline{height:14px;border-radius:7px;margin:22px 0;background:repeating-linear-gradient(115deg,var(--lane) 0 18px,var(--ink) 18px 36px);max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border-radius:12px;border:2px solid var(--pri);background:var(--pri);color:var(--surf);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--pri)}.btn.lane{background:var(--lane);border-color:var(--lane);color:var(--lane-ink)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{background:var(--surf);border:2px solid var(--line);border-radius:14px;padding:18px}
+.gbtn{text-align:left;font:inherit;color:var(--ink);cursor:pointer;width:100%}
+.gbtn[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri2),inset 6px 0 0 var(--lane)}
+.gbtn b{display:block;font-size:1.05rem}.gbtn span{font-size:.9rem;color:var(--mut)}
+#detail{margin-top:16px;border-left:8px solid var(--lane)}
+#detail ul{padding-left:1.2em;margin:.3em 0 1em}
+.cols{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tag{display:inline-block;background:var(--pri2);color:var(--pri);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:.85rem;margin:0 6px 6px 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surf);border:2px solid var(--mut);border-radius:10px;padding:10px 12px;min-height:48px;width:100%}
+.filters input{flex:1 1 240px;width:auto}.filters select{flex:0 1 220px;width:auto}
+label{display:block;font-weight:700;margin-bottom:4px}
+.f{margin-bottom:16px}.hint{font-size:.88rem;color:var(--mut);margin-top:3px}.err{color:var(--err);font-size:.9rem;min-height:1.2em;margin-top:3px}
+.chk{display:flex;gap:10px;align-items:center;font-weight:400;margin:6px 0}.chk input{width:24px;min-height:24px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));counter-reset:s}
+ol.steps li{counter-increment:s;background:var(--surf);border:2px solid var(--line);border-radius:14px;padding:18px}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--lane);color:var(--lane-ink);font-weight:700;margin-bottom:8px}
+details{background:var(--surf);border:2px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{padding:14px 18px;font-weight:700;cursor:pointer;min-height:48px}details[open] summary{border-bottom:1px solid var(--line)}details p{padding:12px 18px 0}
+.ticket{border:3px dashed var(--pri);border-radius:14px;padding:18px;margin-top:16px;background:var(--surf)}
+.code{font-size:2rem;font-weight:700;letter-spacing:.06em;color:var(--pri)}
+.st{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.st span{padding:4px 12px;border-radius:99px;border:2px solid var(--line);font-size:.85rem}.st .on{background:var(--ok);border-color:var(--ok);color:var(--surf)}
+.note{background:var(--pri2);border-radius:12px;padding:12px 16px;font-size:.95rem}
+footer{border-top:2px solid var(--line);background:var(--surf);padding:28px 16px;margin-top:20px;font-size:.92rem}footer div{max-width:1120px;margin:auto}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}#toast.show{opacity:1}
+@media print{header,.tools,.noprint,footer{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#utama">Lewati ke konten utama</a>
+<header><div class="bar">
+<a class="logo" href="#atas"><i aria-hidden="true"></i>Jalur Cepat</a>
+<nav aria-label="Menu utama"><a href="#kelompok">Siapa yang berhak</a><a href="#layanan">Layanan</a><a href="#alur">Alur</a><a href="#daftar">Daftar</a><a href="#cek">Cek tiket</a><a href="#faq">Tanya jawab</a></nav>
+<div class="tools" role="group" aria-label="Pengaturan tampilan">
+<button id="fm" aria-label="Perkecil huruf">A−</button><button id="fp" aria-label="Perbesar huruf">A+</button><button id="hc" aria-pressed="false" aria-label="Kontras tinggi">◐</button>
+</div></div></header>
+
+<main id="utama">
+<section class="hero" id="atas">
+<h1>Antrean khusus, layanan lebih cepat untuk Anda yang membutuhkan</h1>
+<div class="laneline" aria-hidden="true"></div>
+<p>Jalur Cepat melayani lansia, penyandang disabilitas, ibu hamil dan menyusui, anak, korban kekerasan, keluarga prasejahtera, serta korban bencana. Cek hak Anda, siapkan berkas, lalu daftar tanpa antre panjang.</p>
+<div class="row"><a class="btn lane" href="#kelompok">Cek apakah saya berhak</a><a class="btn alt" href="#daftar">Daftar jalur cepat</a></div>
+</section>
+
+<section id="kelompok">
+<h2>Siapa yang berhak</h2>
+<p class="mut">Pilih kelompok Anda untuk melihat syarat, berkas, dan bantuan yang tersedia di loket.</p>
+<div class="grid" id="gGrid" role="group" aria-label="Pilih kelompok"></div>
+<div class="card" id="detail" aria-live="polite" tabindex="-1"><p class="mut">Pilih salah satu kelompok di atas.</p></div>
+</section>
+
+<section id="layanan">
+<h2>Layanan yang tersedia</h2>
+<div class="filters">
+<input id="q" type="search" placeholder="Cari layanan, misalnya KTP atau BPJS" aria-label="Cari layanan">
+<select id="cat" aria-label="Kategori layanan"><option value="">Semua kategori</option></select>
+</div>
+<div class="grid" id="sGrid"></div>
+<p class="hint" id="sCount" aria-live="polite"></p>
+</section>
+
+<section id="alur">
+<h2>Alur layanan</h2>
+<ol class="steps">
+<li><h3>Cek hak</h3>Pilih kelompok Anda dan baca berkas yang perlu dibawa.</li>
+<li><h3>Daftar</h3>Isi formulir di bawah. Anda mendapat kode tiket.</li>
+<li><h3>Datang ke loket</h3>Tunjukkan kode tiket ke petugas Jalur Cepat. Anda tidak perlu mengambil nomor antre biasa.</li>
+<li><h3>Dilayani</h3>Petugas memeriksa berkas dan memprosesnya. Pendamping boleh ikut masuk.</li>
+<li><h3>Selesai</h3>Terima dokumen atau bukti layanan. Cek status lewat kode tiket.</li>
+</ol>
+</section>
+
+<section id="daftar">
+<h2>Daftar jalur cepat</h2>
+<div class="cols"><div class="card">
+<form id="frm" novalidate>
+<div class="f"><label for="nm">Nama lengkap</label><input id="nm" autocomplete="name" required><div class="err" id="e_nm"></div></div>
+<div class="f"><label for="nik">NIK (16 digit)</label><input id="nik" inputmode="numeric" maxlength="16" autocomplete="off" required><div class="hint">Hanya dipakai untuk mencocokkan data di loket.</div><div class="err" id="e_nik"></div></div>
+<div class="f"><label for="hp">Nomor HP / WhatsApp</label><input id="hp" type="tel" inputmode="tel" autocomplete="tel" required><div class="err" id="e_hp"></div></div>
+<div class="f"><label for="kl">Kelompok prioritas</label><select id="kl" required><option value="">Pilih kelompok</option></select><div class="err" id="e_kl"></div></div>
+<div class="f"><label for="sv">Layanan yang dibutuhkan</label><select id="sv" required><option value="">Pilih layanan</option></select><div class="err" id="e_sv"></div></div>
+<div class="f"><label for="tg">Tanggal kedatangan</label><input id="tg" type="date" required><div class="err" id="e_tg"></div></div>
+<fieldset class="f" style="border:2px solid var(--line);border-radius:10px"><legend><b>Kebutuhan khusus</b></legend>
+<label class="chk"><input type="checkbox" name="kb" value="Kursi roda"> Kursi roda</label>
+<label class="chk"><input type="checkbox" name="kb" value="Juru bahasa isyarat"> Juru bahasa isyarat</label>
+<label class="chk"><input type="checkbox" name="kb" value="Pendamping petugas"> Didampingi petugas</label>
+<label class="chk"><input type="checkbox" name="kb" value="Ruang privat"> Ruang privat / konseling</label>
+<label class="chk"><input type="checkbox" name="kb" value="Layanan jemput bola"> Layanan jemput bola ke rumah</label></fieldset>
+<div class="f"><label for="cat2">Catatan tambahan (boleh dikosongkan)</label><textarea id="cat2" rows="3"></textarea></div>
+<button class="btn lane" type="submit">Buat kode tiket</button>
+</form></div>
+<div><div id="out" aria-live="polite"><div class="note">Kode tiket akan muncul di sini setelah Anda menekan tombol Buat kode tiket.</div></div></div></div>
+</section>
+
+<section id="cek">
+<h2>Cek status tiket</h2>
+<div class="card" style="max-width:560px">
+<div class="f"><label for="kode">Kode tiket</label><input id="kode" placeholder="Contoh: JC-261127-4821" autocomplete="off"></div>
+<button class="btn" id="btnCek">Cek status</button>
+<div id="hasil" aria-live="polite" style="margin-top:14px"></div>
+</div>
+</section>
+
+<section id="faq">
+<h2>Tanya jawab</h2>
+<details><summary>Apakah saya harus mendaftar dulu?</summary><p>Tidak wajib. Anda boleh langsung datang ke loket Jalur Cepat. Mendaftar membantu petugas menyiapkan layanan dan pendamping lebih dulu.</p></details>
+<details><summary>Dokumen saya hilang atau rusak. Apakah tetap dilayani?</summary><p>Ya. Terutama untuk korban bencana dan korban kekerasan, petugas melayani dahulu dan membantu mengurus dokumen pengganti. Bawa dokumen lain yang masih ada.</p></details>
+<details><summary>Bolehkah keluarga mewakili saya?</summary><p>Untuk lansia, penyandang disabilitas, dan yang sakit, keluarga dapat mewakili dengan surat kuasa dan membawa KTP-el pemberi dan penerima kuasa. Beberapa layanan tetap memerlukan kehadiran langsung.</p></details>
+<details><summary>Apakah layanan ini berbayar?</summary><p>Layanan administrasi kependudukan dan bantuan sosial tidak dipungut biaya. Laporkan ke kanal pengaduan jika ada permintaan pembayaran.</p></details>
+<details><summary>Siapa yang menghubungi saya jika jadwal berubah?</summary><p>Petugas menghubungi nomor HP yang Anda isi. Pastikan nomor aktif dan dapat menerima WhatsApp atau SMS.</p></details>
+<details><summary>Bagaimana jika saya mengalami kekerasan dan butuh bantuan segera?</summary><p>Hubungi 112 jika dalam bahaya, atau 129 untuk layanan pengaduan perempuan dan anak. Anda tidak perlu menunggu jadwal atau mengisi formulir.</p></details>
+<details><summary>Bagaimana data saya dijaga?</summary><p>Data hanya dipakai untuk kebutuhan layanan. Di situs ini, tiket yang Anda buat tersimpan di peramban perangkat Anda sendiri.</p></details>
+</section>
+</main>
+
+<footer><div>
+<p><b>Pengaduan dan saran:</b> sampaikan ke kanal pengaduan resmi instansi pelayanan Anda atau melalui LAPOR! (lapor.go.id). Waktu layanan dan target penyelesaian dapat berbeda di setiap instansi; konfirmasi ke loket setempat.</p>
+<p class="mut">Jalur Cepat – Layanan Prioritas Kelompok Rentan. Informasi umum untuk membantu masyarakat.</p>
+</div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+const G=[
+{id:"lansia",n:"Lansia",s:"Usia 60 tahun ke atas",docs:["KTP-el atau KK","Dokumen layanan yang dibutuhkan"],help:["Loket dan kursi khusus","Petugas pendamping","Jemput bola jika sulit berjalan"],sla:"Dilayani langsung, target maksimal 15 menit setelah tiba"},
+{id:"disabilitas",n:"Penyandang disabilitas",s:"Fisik, sensorik, intelektual, mental",docs:["KTP-el atau KK","Kartu disabilitas atau surat keterangan dari puskesmas/dokter (jika ada)"],help:["Jalur landai dan kursi roda","Juru bahasa isyarat (daftar dulu)","Pendamping boleh ikut masuk"],sla:"Dilayani langsung, target maksimal 15 menit setelah tiba"},
+{id:"hamil",n:"Ibu hamil dan menyusui",s:"Termasuk ibu dengan bayi",docs:["KTP-el atau KK","Buku KIA atau surat keterangan bidan/dokter"],help:["Ruang laktasi","Kursi tunggu khusus"],sla:"Dilayani lebih dulu, target maksimal 15 menit"},
+{id:"anak",n:"Balita dan anak",s:"Anak di bawah 18 tahun",docs:["KK orang tua","Akta kelahiran atau surat keterangan lahir","KTP-el orang tua/wali"],help:["Pojok bermain anak","Prioritas pengurusan akta dan KIA"],sla:"Dilayani lebih dulu, target maksimal 20 menit"},
+{id:"korban",n:"Korban kekerasan",s:"Perempuan dan anak, termasuk KDRT",docs:["Tidak ada syarat berkas awal","Dokumen bisa menyusul"],help:["Ruang konseling privat","Rujukan ke layanan pendampingan dan hukum","Hubungi 129 atau 112 jika mendesak"],sla:"Segera ditangani tanpa antre"},
+{id:"miskin",n:"Keluarga prasejahtera",s:"Terdata atau berhak didata",docs:["KTP-el dan KK","Bukti terdaftar bansos/KIS/PKH atau SKTM dari kelurahan"],help:["Bantuan pengajuan dan sanggahan data","Penerbitan SKTM"],sla:"Dilayani prioritas, target maksimal 20 menit"},
+{id:"bencana",n:"Korban bencana dan pengungsi",s:"Terdampak banjir, gempa, kebakaran, dll.",docs:["Surat keterangan dari kelurahan/BPBD/posko","Dokumen lain yang tersisa"],help:["Penggantian dokumen yang hilang","Layanan di posko (jemput bola)"],sla:"Dilayani prioritas, dokumen hilang tetap dilayani"}];
+const S=[
+{n:"Penggantian KTP-el hilang atau rusak",c:"Adminduk",d:"Cetak ulang KTP-el dengan bukti kehilangan atau KTP rusak.",t:"1–3 hari kerja"},
+{n:"Penerbitan atau perubahan Kartu Keluarga",c:"Adminduk",d:"KK baru, perubahan anggota, atau perbaikan data.",t:"1–3 hari kerja"},
+{n:"Akta kelahiran dan Kartu Identitas Anak",c:"Adminduk",d:"Pencatatan kelahiran dan KIA untuk anak.",t:"1–3 hari kerja"},
+{n:"Aktivasi dan pembaruan BPJS/KIS",c:"Kesehatan",d:"Pengaktifan kepesertaan dan pemindahan faskes.",t:"Hari yang sama"},
+{n:"Rujukan dan pendaftaran faskes prioritas",c:"Kesehatan",d:"Bantuan pendaftaran puskesmas atau rumah sakit.",t:"Hari yang sama"},
+{n:"Pengajuan bansos dan sanggahan data",c:"Sosial",d:"PKH, sembako, dan pengecekan status penerima.",t:"Sesuai verifikasi"},
+{n:"Surat Keterangan Tidak Mampu (SKTM)",c:"Sosial",d:"Surat pengantar untuk bantuan kesehatan dan pendidikan.",t:"1–2 hari kerja"},
+{n:"Konseling dan pendampingan korban kekerasan",c:"Perlindungan",d:"Konseling, rujukan, dan pendampingan awal.",t:"Segera"},
+{n:"Layanan jemput bola",c:"Perlindungan",d:"Petugas datang ke rumah atau posko bagi yang tidak dapat hadir.",t:"Jadwal ditentukan petugas"},
+{n:"Pengaduan layanan",c:"Pengaduan",d:"Laporkan keterlambatan, pungutan liar, atau perlakuan tidak ramah.",t:"Ditanggapi maksimal 5 hari kerja"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
+function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+// tampilan
+let fs=store("fs")||1;const root=document.documentElement;
+function applyFs(){root.style.setProperty("--fs",fs);store("fs",fs)}applyFs();
+$("#fp").onclick=()=>{fs=Math.min(1.5,+(fs+.125).toFixed(3));applyFs()};
+$("#fm").onclick=()=>{fs=Math.max(.9,+(fs-.125).toFixed(3));applyFs()};
+$("#hc").onclick=e=>{const on=e.target.getAttribute("aria-pressed")!=="true";e.target.setAttribute("aria-pressed",on);on?root.setAttribute("data-contrast","hi"):root.removeAttribute("data-contrast");store("hc",on)};
+if(store("hc")){root.setAttribute("data-contrast","hi");$("#hc").setAttribute("aria-pressed","true")}
+// kelompok
+G.forEach(g=>{const b=document.createElement("button");b.className="card gbtn";b.setAttribute("aria-pressed","false");b.innerHTML=`<b>${g.n}</b><span>${g.s}</span>`;b.onclick=()=>{$$(".gbtn").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");showG(g)};$("#gGrid").appendChild(b);
+$("#kl").insertAdjacentHTML("beforeend",`<option value="${g.id}">${g.n}</option>`)});
+function showG(g){$("#detail").innerHTML=`<h3>${g.n}</h3><p><span class="tag">${g.sla}</span></p><div class="cols"><div><b>Berkas yang dibawa</b><ul>${g.docs.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><b>Bantuan di loket</b><ul>${g.help.map(x=>`<li>${x}</li>`).join("")}</ul></div></div><a class="btn lane" href="#daftar" id="goD">Daftar sebagai ${g.n.toLowerCase()}</a>`;
+$("#goD").onclick=()=>{$("#kl").value=g.id};$("#detail").focus({preventScroll:true})}
+// layanan
+const cats=[...new Set(S.map(s=>s.c))];cats.forEach(c=>$("#cat").insertAdjacentHTML("beforeend",`<option>${c}</option>`));
+S.forEach((s,i)=>$("#sv").insertAdjacentHTML("beforeend",`<option value="${i}">${s.n}</option>`));
+function renderS(){const q=$("#q").value.toLowerCase().trim(),c=$("#cat").value;const r=S.filter(s=>(!c||s.c===c)&&(!q||(s.n+s.d+s.c).toLowerCase().includes(q)));
+$("#sGrid").innerHTML=r.map(s=>`<article class="card"><span class="tag">${s.c}</span><h3>${s.n}</h3><p>${s.d}</p><p class="mut" style="margin:0">Perkiraan: ${s.t}</p></article>`).join("")||'<div class="note">Layanan tidak ditemukan. Coba kata kunci lain atau pilih Semua kategori.</div>';
+$("#sCount").textContent=r.length+" layanan ditampilkan"}
+$("#q").oninput=renderS;$("#cat").onchange=renderS;renderS();
+// tanggal minimal hari ini
+(function(){const d=new Date();$("#tg").min=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+// formulir
+function setE(id,m){$("#e_"+id).textContent=m;return !m}
+$("#nik").oninput=e=>e.target.value=e.target.value.replace(/\D/g,"");
+$("#frm").onsubmit=e=>{e.preventDefault();let ok=true;
+const v=id=>$("#"+id).value.trim();
+ok&=setE("nm",v("nm").length<3?"Isi nama lengkap, minimal 3 huruf.":"");
+ok&=setE("nik",/^\d{16}$/.test(v("nik"))?"":"NIK harus 16 angka. Saat ini "+v("nik").length+" angka.");
+ok&=setE("hp",/^(\+62|62|0)8\d{7,12}$/.test(v("hp").replace(/[\s-]/g,""))?"":"Isi nomor HP yang benar, misalnya 081234567890.");
+ok&=setE("kl",v("kl")?"":"Pilih kelompok prioritas.");
+ok&=setE("sv",v("sv")?"":"Pilih layanan yang dibutuhkan.");
+ok&=setE("tg",v("tg")?"":"Pilih tanggal kedatangan.");
+if(!ok){const f=$(".err:not(:empty)");f&&f.parentElement.querySelector("input,select").focus();return}
+const d=new Date(),yy=String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+const code="JC-"+yy+"-"+String(Math.floor(1000+Math.random()*9000));
+const t={code,nm:v("nm"),nik:"************"+v("nik").slice(-4),kl:G.find(g=>g.id===v("kl")).n,sv:S[+v("sv")].n,tg:v("tg"),kb:$$("[name=kb]:checked").map(x=>x.value),at:Date.now()};
+const all=store("tix")||[];all.push(t);store("tix",all);showT(t);$("#frm").reset();
+};
+function fmt(s){return new Date(s+"T00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function showT(t){const g=G.find(x=>x.n===t.kl);
+$("#out").innerHTML=`<div class="ticket"><p class="mut" style="margin:0">Kode tiket Anda</p><div class="code">${esc(t.code)}</div><p><b>${esc(t.nm)}</b> (NIK ${esc(t.nik)})<br>${esc(t.kl)}<br>${esc(t.sv)}<br>Datang: ${fmt(t.tg)}</p>${t.kb.length?`<p>Kebutuhan khusus: ${t.kb.map(esc).join(", ")}</p>`:""}<p><b>Bawa:</b></p><ul>${g?g.docs.map(x=>`<li>${x}</li>`).join(""):""}</ul><p class="mut">${g?g.sla:""}</p><div class="row noprint"><button class="btn" onclick="window.print()">Cetak tiket</button><button class="btn alt" id="cp">Salin kode</button></div></div>`;
+$("#cp").onclick=()=>{try{navigator.clipboard.writeText(t.code);toast("Kode disalin")}catch(e){toast("Catat kode: "+t.code)}};
+$("#out").scrollIntoView({block:"nearest"});toast("Tiket dibuat")}
+// cek status
+$("#btnCek").onclick=()=>{const c=$("#kode").value.trim().toUpperCase(),h=$("#hasil");
+if(!c){h.innerHTML='<div class="err">Isi kode tiket terlebih dahulu.</div>';return}
+const t=(store("tix")||[]).find(x=>x.code===c);
+if(!t){h.innerHTML='<div class="note">Kode tidak ditemukan di perangkat ini. Periksa penulisan, atau tanyakan ke petugas loket.</div>';return}
+const today=new Date().toISOString().slice(0,10),i=t.tg>today?0:t.tg===today?1:2;
+const lbl=["Terdaftar","Hari kedatangan","Selesai / lewat jadwal"];
+h.innerHTML=`<p><b>${esc(t.sv)}</b><br>${esc(t.nm)} · ${fmt(t.tg)}</p><div class="st">${lbl.map((l,k)=>`<span class="${k<=i?"on":""}">${l}</span>`).join("")}</div><p class="mut">Status dihitung dari tanggal kedatangan. Status akhir mengikuti pencatatan petugas loket.</p>`}
+</script>
+</body>
+</html>
